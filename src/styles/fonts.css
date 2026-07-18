@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;700&display=swap');
+
+/*
+  Fix Figma export pseudo font-family names.
+  Figma exports use 'Montserrat:Regular', 'Montserrat:Bold', etc.
+  This maps them back to the real loaded font via attribute selector.
+*/
+[class*="Montserrat"] {
+  font-family: 'Montserrat', sans-serif !important;
+}
+[class*="Inter"] {
+  font-family: 'Inter', sans-serif !important;
+}
+
+/*
+  Fix breadcrumb "Bộ sưu tập" wrapping in Soccer / One Piece / Outdoor pages.
+  The anchor is position:absolute so we only override white-space and word-break
+  on the anchor itself — the wrapper div stays at its original width so it does
+  not push or overlap neighbouring breadcrumb items.
+*/
+a[href*="blogs/bo-suu-tap"] {
+  white-space: nowrap !important;
+  word-break: normal !important;
+}

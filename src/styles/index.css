@@ -1,0 +1,47 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* Header logo → clickable, navigates to home */
+[data-name="div.main-header--logo"] {
+  cursor: pointer;
+}
+
+/* ── Product card hover image swap ──────────────────────────────────────────── */
+/* The overlay image sits on top of the product photo and fades in on hover. */
+.hover-model-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* When hovering anywhere on the product card head, reveal the model overlay */
+[data-name="div.product-loop--head"]:hover .hover-model-overlay,
+[data-name="div.product-loop--img"]:hover .hover-model-overlay {
+  opacity: 1;
+}
+
+/* ── Contact form inputs ───────────────────────────────────────────────────── */
+[data-name="input.form-control"] input,
+[data-name="textarea"] textarea {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  color: #231f20;
+}
+
+[data-name="input.form-control"] input::placeholder,
+[data-name="textarea"] textarea::placeholder {
+  color: rgba(0, 0, 0, 0.35);
+  font-weight: 400;
+}
+
+[data-name="input.form-control"] input:focus,
+[data-name="textarea"] textarea:focus {
+  border-color: #231f20;
+}
