@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import sparkleJerseyModel from "@/assets/sparkle-jersey-model.jpg";
+import sparkleJerseyModel from "../assets/sparkle-jersey-model.jpg";
 
 // ── Original 9 pages ──────────────────────────────────────────────────────────
 import HomePage from "@/imports/1920WLight/index";
@@ -44,27 +44,6 @@ type PageId =
   | "tshirts"
   | "jerseys"
   | "shirts";
-
-const navItems: { id: PageId; label: string }[] = [
-  { id: "home",               label: "Trang chủ"     },
-  { id: "shop-all",           label: "Shop"           },
-  { id: "all-products",       label: "Tất cả SP"      },
-  { id: "product",            label: "Chi tiết SP"    },
-  { id: "rolling-shop",       label: "Rolling Stones SP" },
-  { id: "rolling-collection", label: "BST Rolling"    },
-  { id: "soccer-collection",  label: "Soccer"         },
-  { id: "graphic-tees",       label: "Graphic Tees"   },
-  { id: "tops",               label: "Tops"           },
-  { id: "one-piece",          label: "One Piece"      },
-  { id: "outdoor-collection", label: "Outdoor"        },
-  { id: "best-sellers",       label: "Best Sellers"   },
-  { id: "news",               label: "Tin tức"        },
-  { id: "contact",            label: "Liên hệ"        },
-  { id: "tshirts",            label: "T-Shirts"        },
-  { id: "jerseys",            label: "Jerseys"         },
-  { id: "shirts",             label: "Shirts"          },
-  { id: "about",              label: "Về chúng tôi"   },
-];
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Feature 1a – Ancestor context detection
@@ -307,44 +286,6 @@ export default function App() {
   return (
     <div className="w-full bg-white">
 
-      {/* ── Floating navigation pill ─────────────────────────────────────── */}
-      <nav
-        className="fixed bottom-4 left-1/2 z-[9999] flex gap-0.5 rounded-full p-1 shadow-2xl"
-        style={{
-          transform: "translateX(-50%)",
-          background: "#231f20",
-          border: "1px solid rgba(255,255,255,0.15)",
-          maxWidth: "calc(100vw - 24px)",
-          overflowX: "auto",
-          scrollbarWidth: "none",
-          WebkitOverflowScrolling: "touch",
-        }}
-      >
-        {navItems.map((item) => (
-          <button
-            key={item.id}
-            onClick={() => navigate(item.id)}
-            style={{
-              fontFamily:   "Montserrat, sans-serif",
-              fontSize:     "clamp(8px, 1.8vw, 10px)",
-              fontWeight:   page === item.id ? 700 : 400,
-              padding:      "5px clamp(6px, 1.5vw, 10px)",
-              borderRadius: "9999px",
-              whiteSpace:   "nowrap",
-              cursor:       "pointer",
-              flexShrink:   0,
-              transition:   "background 0.2s, color 0.2s",
-              background:   page === item.id ? "#ffffff" : "transparent",
-              color:        page === item.id ? "#231f20" : "rgba(255,255,255,0.8)",
-              border:       "none",
-              outline:      "none",
-            }}
-          >
-            {item.label}
-          </button>
-        ))}
-      </nav>
-
       {/* ── Scaled page viewport ─────────────────────────────────────────── */}
       <div
         style={{
@@ -408,8 +349,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* Spacer so floating nav never overlaps the footer */}
-      <div style={{ height: 64 }} />
     </div>
   );
 }
